@@ -1,0 +1,24 @@
+---
+const images = [
+  'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=2050&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2021&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2070&auto=format&fit=crop'
+];
+---
+
+<section id="galeria" class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="mb-12">
+        <h3 class="text-primary font-bold text-sm uppercase tracking-wider mb-2">EXPLORE O RIO GRANDE</h3>
+        <h2 class="text-3xl md:text-4xl font-bold text-black">Descubra as belezas turísticas</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {images.map((img) => (
+        <div class="aspect-square overflow-hidden group">
+          <img src={img} alt="Galeria" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

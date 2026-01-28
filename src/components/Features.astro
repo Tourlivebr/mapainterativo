@@ -1,0 +1,74 @@
+---
+const cases = [
+  {
+    client: 'Município São Francisco de Paula',
+    type: 'Município',
+    desc: 'Portal de Turismo + Mapa Interativo com  Guia Falante',
+    testimonial: '"O mapa interativo revolucionou a forma como os turistas exploram nossa cidade. Aumentou o fluxo em 40%."',
+    author: 'Secretaria de Turismo',
+    image: 'https://cultura.rs.gov.br/upload/recortes/cargaWp20170939/27113906_38710_GDO.jpg',
+    link: 'https://www.visitesaochicors.com.br/'
+  },
+  {
+    client: 'Município Nova Petrópolis',
+    type: 'Município',
+    desc: 'Mapa Interativo com Guia Falante  dos Roteiros e Atrações Turísticas da cidade.',
+    testimonial: '"Uma ferramenta essencial para nossos visitantes. A facilidade de uso é o ponto alto."',
+    author: 'Secretaria de Turismo',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Nova_Petropolis%2C_Rio_Grande_do_Sul%2C_Brazil..jpg/1280px-Nova_Petropolis%2C_Rio_Grande_do_Sul%2C_Brazil..jpg',
+    link: 'https://www.visitenovapetropolis.com.br/'
+  },
+  {
+    client: 'Garden Park  Gramado',
+    type: 'Parque de Natureza',
+    desc: 'Mapeamento detalhado de trilhas, cachoeiras e pontos de observação da fauna + Geolocalização(Maps Google) das Atrações.',
+    testimonial: '"Os visitantes agora se sentem mais seguros e informados nas trilhas. Excelente trabalho!"',
+    author: 'Gestão do Parque',
+    image: 'https://static.wixstatic.com/media/4cc619_71c416016b6c4cf5bd623e91fe8c7dc9~mv2.jpg/v1/fill/w_925,h_616,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/4cc619_71c416016b6c4cf5bd623e91fe8c7dc9~mv2.jpg',
+    link: 'https://www.mapagardenpark.com.br/'
+  }
+];
+---
+
+<section id="cases" class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="mb-12">
+        <h3 class="text-primary font-bold text-sm uppercase tracking-wider mb-2">NOSSOS CLIENTES</h3>
+        <h2 class="text-3xl md:text-4xl font-bold text-black">Cases de Sucesso</h2>
+        <p class="text-gray-600 mt-4 max-w-2xl">Veja como nossos mapas interativos estão transformando a experiência turística em municípios e parques.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {cases.map((item) => (
+        <div class="bg-white shadow-lg rounded-2xl overflow-hidden flex flex-col h-full hover:shadow-xl transition-shadow">
+          <div class="h-48 overflow-hidden relative">
+            <img src={item.image} alt={item.client} class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute top-4 left-4 bg-black/70 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+              {item.type}
+            </div>
+          </div>
+          
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="text-xl font-bold mb-2 text-gray-900">{item.client}</h3>
+            <p class="text-gray-600 mb-6 text-sm flex-grow">{item.desc}</p>
+            
+            <div class="bg-gray-50 p-4 rounded-xl mb-6 relative">
+              <svg class="w-8 h-8 text-gray-300 absolute -top-3 -left-2 transform -scale-x-100" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.8 3.456-8.256 9.12-8.256 15.36 0 5.088 3.072 8.064 6.624 8.064 3.264 0 5.856-2.688 5.856-5.856 0-3.168-2.304-5.472-5.184-5.472-.576 0-1.248.096-1.44.192.48-3.264 3.456-7.104 6.528-9.024L25.864 4z" />
+              </svg>
+              <p class="text-gray-700 italic text-sm relative z-10 pl-2">{item.testimonial}</p>
+              <p class="text-xs text-gray-500 mt-2 font-bold text-right">— {item.author}</p>
+            </div>
+
+            <a href={item.link} class="inline-flex items-center justify-center gap-2 w-full px-4 py-3 bg-white border-2 border-primary text-primary font-bold rounded-full hover:bg-primary hover:text-white transition-colors uppercase text-sm tracking-wider group">
+              Ver Mapa
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
